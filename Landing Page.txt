@@ -1,0 +1,74 @@
+so first of all we are creating a landing page in which animation and all the high stuff is used.
+so to create the landing page we have to work as two parts front and back,In back we do all the images task and in front we the text task
+with the help of (position absolute) the front will be on the of or in front of back.
+
+
+first we create a div(id=main) and inside that create another div(id=top) and inside it create another div(id=workingarea) and inside it create another div(id=nav)
+and inside it create two more divs(id=nleft and nright) 
+and same as nav create another div just in workingarea's div id as hero
+
+now further in heroleft we create three div in each div 5 h1 to hide the 4 h1 we use overflow:hidden
+
+in hero right first paragraph(p) then div for image then two more p
+and to click the back layer instead of top we use pointer events:none in css of top because whenever we click, the click jsut happen on top
+instead of top we want it on back that's why we use pointer events.
+
+for effects we use:
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- Scroll Trigger is needed for Scroll Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- Three.js is needed for 3d Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
+
+<!-- ControlKit is needed for Debug Panel -->
+    <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
+    <script  type="text/javascript"  src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
+
+
+for style we use:
+ <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css"> 
+
+now after this we setup value
+by writing this line in aur script.js
+which is: Shery.imageEffect("#back // in which images are present",debug:true,gooey:true)
+from this it give us panel on website and after that we setup values and and copy them and after that
+we change some things from code like
+Shery.imageEffect("#back // in which images are present",config://we paste the values here,gooey:true)
+
+
+and now we arrange the h1 to change like first h1 will bw on top:0;
+and remaining will be top:100% and left:0 and position Absolute and in parent position :relative
+
+
+now to animate this we use some lines in js
+var elems=document.querySelectorAll(".elem");
+
+elems.forEach(function(elem){
+    var h1s=elem.querySelectorAll("h1");
+    var index=0;
+    var animating=false;
+    document.querySelector("#main").addEventListener("click",function(){
+       if(!animating){
+        animating=true;
+         gsap.to(h1s[index],{
+            top:"-=100%",
+            ease:Expo.easeInOut,
+            duration:1,
+            onComplete:function(){
+                gsap.set(this._targets[0],{top:"100%"});
+                animating=false;
+            }
+        })
+        index===h1s.length-1 ? (index=0):index++;
+        gsap.to(h1s[index],{
+            top:"-=100%",
+            ease:Expo.easeInOut,
+            duration:1,
+        })
+       }
+
+    })
+})
+
